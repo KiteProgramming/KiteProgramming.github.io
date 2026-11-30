@@ -57,7 +57,7 @@ export const identity = {
     'Independently, I build and run Novelty Business Solutions — a small studio that ships ready-made products for real businesses: online shops, booking systems, and landing and event sites.',
   studio: {
     name: 'Novelty Business Solutions',
-    url: 'https://pmpnoveltysolutions.com',
+    url: 'https://noveltysolutions.eu',
     linkedin:
       'https://www.linkedin.com/company/pm-panayi-novelty-business-solutions/',
   },
@@ -193,7 +193,7 @@ export const projects: Project[] = [
     blurb:
       'A premium landing-page and event-site product with client-editable content, themes, and lead capture — set up and branded for conferences, launches, and businesses.',
     tech: ['Content control', 'Premium themes', 'Lead capture'],
-    links: [{ label: 'pmpnoveltysolutions.com', href: 'https://pmpnoveltysolutions.com', kind: 'external' }],
+    links: [{ label: 'noveltysolutions.eu', href: 'https://noveltysolutions.eu', kind: 'external' }],
   },
   {
     name: 'NoveltyShop',
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     blurb:
       'A complete online shop product: product admin, secure checkout, payments, shipping, and discounts — with Standard, Premium, and Elite tiers to grow into.',
     tech: ['Product admin', 'Secure checkout', 'Payments', 'Shipping'],
-    links: [{ label: 'pmpnoveltysolutions.com', href: 'https://pmpnoveltysolutions.com', kind: 'external' }],
+    links: [{ label: 'noveltysolutions.eu', href: 'https://noveltysolutions.eu', kind: 'external' }],
   },
   {
     name: 'NoveltyBooking',
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     blurb:
       'A booking website for appointment-based businesses — staff, services, working hours, recurring bookings, and an admin calendar, with English and Greek support.',
     tech: ['Appointments', 'Staff & services', 'Admin calendar', 'EL / EN'],
-    links: [{ label: 'pmpnoveltysolutions.com', href: 'https://pmpnoveltysolutions.com', kind: 'external' }],
+    links: [{ label: 'noveltysolutions.eu', href: 'https://noveltysolutions.eu', kind: 'external' }],
   },
 ]
 
