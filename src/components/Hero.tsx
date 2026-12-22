@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { FaArrowRightLong, FaDownload } from 'react-icons/fa6'
+import { FaArrowRightLong, FaEnvelope } from 'react-icons/fa6'
 import { identity, pipeline, stats } from '../content'
 
 function Pipeline() {
@@ -69,7 +69,9 @@ export default function Hero() {
     <section id="top" className="relative px-5 pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="mx-auto grid max-w-content items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <div className="reveal eyebrow mb-5">senior software engineer · nicosia, cyprus</div>
+          <div className="reveal eyebrow mb-5">
+            {identity.title} · {identity.location}
+          </div>
           <h1 className="reveal delay-1 font-display text-5xl font-bold leading-[1.04] sm:text-6xl md:text-7xl">
             Tasos
             <br />
@@ -85,8 +87,8 @@ export default function Hero() {
             <a href="#work" className="btn btn-primary">
               View work <FaArrowRightLong />
             </a>
-            <a href={identity.cvHref} download className="btn btn-ghost">
-              <FaDownload /> Download CV
+            <a href={`mailto:${identity.email}`} className="btn btn-ghost">
+              <FaEnvelope /> Email me
             </a>
           </div>
           <dl className="reveal delay-4 mt-10 flex flex-wrap gap-x-8 gap-y-4">

@@ -1,6 +1,6 @@
 # Tasos Panayi — Portfolio
 
-Personal portfolio of **Tasos Panayi**, Senior Software Engineer (Nicosia, Cyprus), and founder of
+Personal portfolio of **Tasos Panayi**, Senior Full-Stack & Platform Engineer (Nicosia, Cyprus), and co-founder of
 [Novelty Business Solutions](https://noveltysolutions.eu).
 
 **Live:** https://kiteprogramming.github.io
@@ -25,8 +25,7 @@ npm run preview   # preview the production build locally
 ## Editing content
 
 All copy and data live in one place: [`src/content.ts`](src/content.ts) — identity, experience,
-projects, and skills. Edit there and the components re-render from it. Swap the downloadable CV by
-replacing [`public/Tasos-Panayi-CV.pdf`](public/).
+projects, and skills. Edit there and the components re-render from it.
 
 ## Deployment
 
@@ -46,5 +45,5 @@ src/
     Nav.tsx  Hero.tsx  About.tsx  Experience.tsx
     Work.tsx  Skills.tsx  Contact.tsx  Footer.tsx
 public/
-  favicon.svg  404.html  Tasos-Panayi-CV.pdf
+  favicon.svg  404.html
 ```

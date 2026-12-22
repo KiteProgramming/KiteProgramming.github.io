@@ -43,18 +43,17 @@ export interface SkillGroup {
 
 export const identity = {
   name: 'Tasos Panayi',
-  title: 'Senior Software Engineer',
+  title: 'Senior Full-Stack & Platform Engineer',
   location: 'Nicosia, Cyprus',
   email: 'anastasiosbusiness@hotmail.com',
   github: 'https://github.com/KiteProgramming',
   linkedin: 'https://www.linkedin.com/in/tasos-panayi-584619170',
-  cvHref: '/Tasos-Panayi-CV.pdf',
   tagline:
     'I design and ship production web and mobile products end-to-end — from database schema and auth to store releases.',
   summary:
-    'Senior software engineer with 5+ years across fintech, Forex trading platforms, and modern SaaS. Strong command of TypeScript, React, and Supabase, alongside Python, Node.js, ColdFusion, and AWS. I care about clean architecture, performance, and software people actually enjoy using.',
+    'Full-stack engineer working on fintech and trading systems since 2021: Forex trading platforms, broker CRM, MetaTrader 4/5 integrations, payments and KYC. Day to day that means TypeScript, React, Node.js, PostgreSQL and React Native, on AWS and Cloudflare.',
   founderNote:
-    'Independently, I build and run Novelty Business Solutions — a small studio that ships ready-made products for real businesses: online shops, booking systems, and landing and event sites.',
+    'I co-founded Novelty Business Solutions and run its engineering as CTO: NoveltySports, NoveltyBooking, NoveltyShop and NoveltyLanding, from the first commit to production.',
   studio: {
     name: 'Novelty Business Solutions',
     url: 'https://noveltysolutions.eu',
@@ -81,53 +80,58 @@ export const facts: { label: string; value: string }[] = [
 
 export const roles: Role[] = [
   {
-    company: 'Netmar LTD',
-    title: 'Senior Software Engineer',
-    start: 'May 2026',
+    company: 'Novelty Business Solutions',
+    title: 'Co-Founder & CTO',
+    start: 'Sep 2026',
     end: 'Present',
-    location: 'Limassol, Cyprus',
+    location: 'Nicosia, Cyprus',
     blurb:
-      "Own broader architecture across the company's Forex trading platforms — driving performance, real-time data infrastructure, and end-to-end feature delivery across multiple brands.",
+      'Founder and lead engineer of NoveltySports, a multi-tenant platform for sports academies with a web admin and apps on both stores. Own CI/CD, production and a shared payments package for four products. Client work: senior fintech engineer on a KYC platform and a broker CRM.',
   },
   {
-    company: 'Netmar LTD',
+    company: 'Netmar LTD (Key To Markets)',
+    title: 'Senior Software Engineer',
+    start: 'May 2026',
+    end: 'Sep 2026',
+    location: 'Limassol, Cyprus',
+    blurb:
+      "Owned the FX/CFD broker's trading platforms across multiple brands: architecture, performance and real-time data infrastructure. Designed Entity Engine, which generates REST and GraphQL APIs from PostgreSQL schemas (NestJS, Fastify, Nx).",
+  },
+  {
+    company: 'Netmar LTD (Key To Markets)',
     title: 'Full Stack Developer',
     start: 'Apr 2025',
     end: 'May 2026',
     location: 'Limassol, Cyprus',
     blurb:
-      'Built and maintained frontend and backend systems for Forex trading platforms with a focus on performance, scalability, and security. Integrated third-party APIs and implemented real-time data handling across brands.',
+      'Built real-time FX trading systems with React, TypeScript, Node.js, PostgreSQL, AWS and Docker. Integrated third-party APIs and optimised database queries, working daily with product, UI/UX and QA.',
   },
   {
     company: 'DynamicWorks',
-    title: 'Fintech Engineer',
-    start: 'Aug 2023',
+    title: 'Fintech Engineer (promoted twice, joined as Junior Software Developer)',
+    start: 'Jun 2021',
     end: 'Feb 2025',
     location: 'Nicosia, Cyprus',
     blurb:
-      'Led integration of new technologies into fintech products for a leading brokerage CRM, improving scalability and security while optimising backend systems and automation.',
-  },
-  {
-    company: 'DynamicWorks',
-    title: 'Software Developer',
-    start: 'Jun 2022',
-    end: 'Aug 2023',
-    location: 'Nicosia, Cyprus',
-    blurb:
-      'Designed and implemented third-party API integrations that streamlined financial transactions, and built web applications with ColdFusion, Bootstrap, and JavaScript.',
-  },
-  {
-    company: 'DynamicWorks',
-    title: 'Junior Software Developer',
-    start: 'Jun 2021',
-    end: 'Jun 2022',
-    location: 'Nicosia, Cyprus',
-    blurb:
-      'Developed fintech features for the Syntellicore CRM using ColdFusion and jQuery, contributing to the platform’s financial functionality.',
+      'Built backend services and REST/SOAP integrations for financial transactions in Syntellicore, the CRM and back-office used by Forex brokers. Integrated MetaTrader 4 and 5: single sign-on, the MetaTrader web view, trading-account creation and fund transfers.',
   },
 ]
 
 export const projects: Project[] = [
+  {
+    name: 'NoveltySports',
+    category: 'Web + mobile apps',
+    status: 'Live',
+    studio: true,
+    blurb:
+      "Multi-tenant platform for sports academies: enrolments, schedules, attendance, billing and messages on the web, plus a parent app and an admin app on both stores. Row-level security in PostgreSQL keeps every academy's data apart.",
+    tech: ['React', 'TypeScript', 'React Native', 'Expo', 'PostgreSQL', 'Supabase', 'Cloudflare Workers'],
+    links: [
+      { label: 'noveltysportscy.com/discover', href: 'https://noveltysportscy.com/discover', kind: 'web' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6789479338', kind: 'apple' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.novelty.sports', kind: 'google' },
+    ],
+  },
   {
     name: 'Padel Club League',
     category: 'Web + mobile app',
@@ -139,20 +143,6 @@ export const projects: Project[] = [
       { label: 'padelclubleague.com', href: 'https://padelclubleague.com/', kind: 'web' },
       { label: 'App Store', href: 'https://apps.apple.com/us/app/padel-club-league/id6760415427', kind: 'apple' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.noveltyclubleague.app', kind: 'google' },
-    ],
-  },
-  {
-    name: 'NoveltySports',
-    category: 'Web + mobile app',
-    status: 'Live',
-    studio: true,
-    blurb:
-      'Sports academy management for athletes, teams, schedules, attendance, and fees, with a parent mobile app and bilingual Greek-English announcements to keep families informed.',
-    tech: ['React', 'TypeScript', 'Supabase', 'React Native', 'Expo', 'EL / EN'],
-    links: [
-      { label: 'noveltysportscy.com', href: 'https://noveltysportscy.com/', kind: 'web' },
-      { label: 'App Store', href: 'https://apps.apple.com/app/id6789479338', kind: 'apple' },
-      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.novelty.sports', kind: 'google' },
     ],
   },
   {
@@ -218,12 +208,13 @@ export const projects: Project[] = [
 ]
 
 export const skills: SkillGroup[] = [
-  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'ColdFusion', 'C#', 'C++'] },
-  { label: 'Frontend', items: ['React 18', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query', 'React Hook Form', 'Zod'] },
-  { label: 'Mobile', items: ['React Native', 'Expo', 'iOS & Android releases'] },
-  { label: 'Backend', items: ['Node.js', 'Django', 'Supabase (Auth, Storage, RLS)', 'REST & SOAP'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'SQL', 'Java', 'Python', 'ColdFusion', 'C#', 'C++'] },
+  { label: 'Frontend', items: ['React 18 & 19', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query', 'React Hook Form', 'Zod'] },
+  { label: 'Mobile', items: ['React Native', 'Expo', 'Capacitor', 'Push notifications', 'iOS & Android releases'] },
+  { label: 'Backend', items: ['Node.js', 'NestJS', 'Fastify', 'GraphQL', 'REST & SOAP', 'Supabase (Auth, Storage, RLS)', 'Django'] },
+  { label: 'Fintech & payments', items: ['MetaTrader 4/5', 'Broker CRM', 'KYC', 'Stripe', 'JCC', 'Revolut', 'Saferpay'] },
   { label: 'Databases', items: ['PostgreSQL', 'MS SQL', 'MySQL', 'MongoDB'] },
-  { label: 'Cloud & DevOps', items: ['AWS', 'GitHub Actions', 'Docker', 'Kubernetes', 'Git'] },
+  { label: 'Cloud & DevOps', items: ['AWS', 'Cloudflare Workers', 'GitHub Actions', 'Docker', 'Kubernetes', 'Playwright', 'Git'] },
   { label: 'Methods', items: ['Agile', 'Full SDLC ownership'] },
 ]
 

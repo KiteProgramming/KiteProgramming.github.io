@@ -11,8 +11,7 @@ export default function Contact() {
             Let&rsquo;s build something that <span className="gradient-text">ships</span>.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">
-            Open to senior engineering roles and product collaborations. The fastest way to reach
-            me is email.
+            The fastest way to reach me is email.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href={`mailto:${identity.email}`} className="btn btn-primary">

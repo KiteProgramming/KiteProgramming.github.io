@@ -12,7 +12,7 @@ export default function Footer() {
           <Monogram size={32} />
           <div>
             <div className="font-display text-sm font-semibold">Tasos Panayi</div>
-            <div className="font-mono text-[11px] text-slate-400">Senior Software Engineer</div>
+            <div className="font-mono text-[11px] text-slate-400">{identity.title}</div>
           </div>
         </div>
 

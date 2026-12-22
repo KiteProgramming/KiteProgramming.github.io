@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FaGithub, FaLinkedinIn, FaDownload, FaBars, FaXmark } from 'react-icons/fa6'
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaBars, FaXmark } from 'react-icons/fa6'
 import Monogram from './Monogram'
 import { identity, navLinks } from '../content'
 
@@ -55,8 +55,8 @@ export default function Nav() {
           >
             <FaLinkedinIn size={18} />
           </a>
-          <a href={identity.cvHref} download className="btn btn-primary ml-2 !px-5 !py-2">
-            <FaDownload /> CV
+          <a href={`mailto:${identity.email}`} className="btn btn-primary ml-2 !px-5 !py-2">
+            <FaEnvelope /> Email
           </a>
         </div>
 
@@ -103,8 +103,8 @@ export default function Nav() {
             >
               <FaLinkedinIn size={20} />
             </a>
-            <a href={identity.cvHref} download className="btn btn-primary ml-auto !py-2">
-              <FaDownload /> Download CV
+            <a href={`mailto:${identity.email}`} className="btn btn-primary ml-auto !py-2">
+              <FaEnvelope /> Email me
             </a>
           </div>
         </div>
