@@ -23,10 +23,11 @@ function Pipeline() {
 }
 
 const shipLog: { label: string; live: boolean }[] = [
+  { label: 'noveltysportscy.com/discover', live: true },
+  { label: 'NoveltySports · iOS + Android', live: true },
   { label: 'padelclubleague.com', live: true },
   { label: 'App Store · Padel Club League', live: true },
   { label: 'Google Play · Padel Club League', live: true },
-  { label: 'NoveltySports · iOS + Android', live: true },
   { label: 'Habit Challenger · iOS + Android', live: true },
   { label: 'moivajewellery.com', live: true },
   { label: "mayasflavours.com", live: true },
