@@ -90,6 +90,8 @@ export class World {
   private size = { w: 1, h: 1 }
   /** phones and small tablets: the scene sits above the text instead of beside it */
   small = false
+  /** and how far down the first scene moves there, as a part of the height */
+  low = 0
   rooms: Room[] = stops.map(() => ({ middle: 0.2, width: 0.6 }))
 
   constructor(canvas: HTMLCanvasElement, private readonly options: Options) {
@@ -129,6 +131,17 @@ export class World {
     this.size = { w, h }
     this.renderer.setPixelRatio(ratio)
     this.renderer.setSize(w, h, false)
+  }
+
+  /**
+   * On a small screen his face has to fit between the headline and the text under it, with room above his head for
+   * what he says. Takes the end of the headline and the start of the text, in pixels from the top.
+   */
+  between(headline: number, text: number) {
+    const { w, h } = this.size
+    const block = (w * this.rooms[CAPE].width) / stops[CAPE].wide
+    const hair = h / 2 - 0.6 * block
+    this.low = (Math.min(Math.max(hair, headline + 56), text - 2.1 * block) - hair) / h
   }
 
   /** The angle a stop needs so that its scene fits next to the text, or above it on a small screen. */
@@ -191,8 +204,8 @@ export class World {
     this.camera.lookAt(this.at)
     const { w, h } = this.size
     const side = mix(this.rooms[i].middle, this.rooms[i + 1].middle, k)
-    // on a small screen the first and last stop keep the middle, the others move up to make room for the text
-    const up = small ? 0.17 * clamp(Math.min(this.tour, PIER - this.tour) * 1.5) : 0
+    // on a small screen the scene moves up to make room for the text, but less at the pier, where the page ends with him
+    const up = small ? mix(-this.low, mix(0.17, 0.09, clamp((this.tour - PIER) * 1.5 + 1)), clamp(this.tour * 1.5)) : 0
     this.camera.fov = fov
     this.camera.aspect = w / h
     this.camera.setViewOffset(w, h, -side * w, up * h, w, h)
@@ -321,6 +334,7 @@ export class World {
   }
 
   shadows(on: boolean) {
+    if (on === this.renderer.shadowMap.enabled) return
     this.renderer.shadowMap.enabled = on
     this.weather.sun.castShadow = on
   }

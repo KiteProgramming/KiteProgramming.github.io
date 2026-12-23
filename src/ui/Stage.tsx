@@ -21,6 +21,7 @@ export default function Stage() {
       .then(({ mount }) => {
         if (gone || !canvas.current) return
         const panels = [...document.querySelectorAll('[data-stop]')]
+        const nav = document.querySelector<HTMLElement>('.nav')
         stop = mount({
           canvas: canvas.current,
           panels,
@@ -37,10 +38,11 @@ export default function Stage() {
             // the words stay on the screen, next to the text and never behind it
             const text = panels[now].getBoundingClientRect()
             const beside = text.width < window.innerWidth * 0.8
-            const from = beside && text.right < x ? text.right : 0
-            const to = beside && text.left > x ? text.left : window.innerWidth
+            const edge = nav?.offsetLeft ?? 12
+            const from = beside && text.right < x ? text.right + 12 : edge
+            const to = beside && text.left > x ? text.left - 12 : window.innerWidth - edge
             const wide = words.current.offsetWidth
-            const left = Math.max(from + 12, Math.min(to - wide - 12, x - 100)) - x
+            const left = Math.max(from, Math.min(to - wide, x - 100)) - x
             words.current.style.left = `${left.toFixed(1)}px`
             words.current.style.setProperty('--tail', `${Math.min(wide - 14, Math.max(14, -left)).toFixed(1)}px`)
           },

@@ -1,3 +1,4 @@
+import { Quality } from '../lib/quality'
 import { stage } from '../lib/stage'
 import { narrowScreen, readTour } from '../lib/tour'
 import { World } from './world'
@@ -17,14 +18,20 @@ export function mount({ canvas, panels, tools, onMove, onReady }: Hooks): () => 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const narrow = window.matchMedia(narrowScreen)
   const world = new World(canvas, { still: calm, tools })
-  let ratio = Math.min(window.devicePixelRatio || 1, narrow.matches ? 1.6 : 1.75)
+  // from sharp with shadows down to what an old phone can handle
+  const sharp = Math.min(window.devicePixelRatio || 1, narrow.matches ? 1.6 : 1.75)
+  const ratios = [1, 0.82, 0.67, 0.55].map((part) => part * sharp).filter((ratio) => ratio === sharp || ratio >= 0.8)
+  const quality = new Quality(ratios.length)
   const scrolled = () => readTour(panels, narrow.matches)
   let tour = -1
   let last = performance.now()
   let frame = 0
   let shown = { w: 0, h: 0 }
-  let slow = 0
-  let counted = 0
+
+  const detail = () => {
+    world.resize(shown.w, shown.h, ratios[Math.min(quality.level, ratios.length - 1)])
+    world.shadows(quality.level < ratios.length)
+  }
 
   /** Follows the size of the window. False while the page has no size, as in a tab or frame that is still hidden. */
   const fit = () => {
@@ -39,7 +46,11 @@ export function mount({ canvas, panels, tools, onMove, onReady }: Hooks): () => 
       const [from, to] = left + right < w ? [right, w] : [0, left]
       return { middle: (from + to) / 2 / w - 0.5, width: (to - from) / w }
     })
-    world.resize(w, h, ratio)
+    detail()
+    if (narrow.matches) {
+      const [hero, title, card] = [panels[0], ...panels[0].children].map((part) => part.getBoundingClientRect())
+      world.between(title.bottom - hero.top, card.top - hero.top)
+    } else world.low = 0
     return true
   }
 
@@ -50,31 +61,23 @@ export function mount({ canvas, panels, tools, onMove, onReady }: Hooks): () => 
 
   const loop = (now: number) => {
     frame = requestAnimationFrame(loop)
-    const dt = Math.min(0.05, (now - last) / 1000)
+    const took = now - last
+    const dt = Math.min(0.05, took / 1000)
     last = now
     if (!fit()) return
+    if (quality.frame(took)) detail()
     const goal = scrolled()
     tour = tour < 0 ? goal : tour + (goal - tour) * (1 - Math.exp(-5.5 * dt))
     world.go(tour)
     world.advance(dt)
     paint()
-
-    // if the device can't keep up, draw fewer pixels, then leave out the shadows
-    slow += dt
-    if (++counted < 45) return
-    const average = slow / counted
-    slow = counted = 0
-    if (average < 0.024) return
-    if (ratio > 0.85) {
-      ratio = Math.max(0.8, ratio * 0.82)
-      world.resize(shown.w, shown.h, ratio)
-    } else world.shadows(false)
   }
 
   // people who asked for less motion get one still picture per stop
   const still = () => {
     if (!fit()) return
-    world.go(Math.round(scrolled()))
+    tour = scrolled()
+    world.go(Math.round(tour))
     world.advance(0)
     world.advance(0)
     paint()
@@ -84,6 +87,8 @@ export function mount({ canvas, panels, tools, onMove, onReady }: Hooks): () => 
     if (e.pointerType === 'touch') return
     world.point((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2)
   }
+  // turning a phone changes how long the page is, so go back to the stop that was on the screen
+  const turn = () => panels[Math.max(0, Math.round(tour))].scrollIntoView({ block: 'start', behavior: 'instant' })
   const pause = () => {
     cancelAnimationFrame(frame)
     if (document.hidden) return
@@ -97,6 +102,7 @@ export function mount({ canvas, panels, tools, onMove, onReady }: Hooks): () => 
     undo.push(() => target.removeEventListener(name, run as EventListener))
   }
 
+  on(narrow, 'change', turn)
   if (calm) {
     still()
     on(window, 'scroll', still)

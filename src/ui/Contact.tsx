@@ -26,7 +26,7 @@ export default function Contact() {
             <Time />
           </p>
           <div className="actions">
-            <a className="button button-main" href={`mailto:${me.email}`}>
+            <a className="button button-main mail" href={`mailto:${me.email}`}>
               {me.email}
             </a>
             <Out link={{ label: 'LinkedIn', href: me.linkedin }} className="button" />

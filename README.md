@@ -11,7 +11,7 @@ Live at https://kiteprogramming.github.io
 ```bash
 npm install
 npm run dev       # http://localhost:5173
-npm test          # the payments model
+npm test          # the payments model, and how much detail gets drawn
 npm run build     # type check, build, and write the text into dist/index.html
 npm run preview
 ```
@@ -28,15 +28,19 @@ Pushing to `main` publishes the site with [`.github/workflows/deploy.yml`](.gith
 - `src/lib/coast.ts` is the outline of Cyprus as longitude and latitude. The island and the little map both come from it.
 - `src/lib/payments.ts` is the working model behind the bridge: signed messages, no double entries, and a check for
   anything that got lost. `test/payments.test.ts` tries to break it.
+- `src/lib/quality.ts` decides how much detail a device gets.
 
 ## How it draws
 
 Everything is a box with its edges cut off. The ground is one instanced mesh and every place on the tour is one merged
 mesh, so the island takes about 70 draw calls. The boxes drop into place in the vertex shader.
 
-The page lowers its resolution, then drops the shadows, when a device can't keep up. People who ask their device for
-less motion get a still picture at every stop. Without WebGL there is a photo, and without JavaScript all the text is
-still there.
+The page lowers its resolution, then drops the shadows, when a device can't keep up, and brings them back when it can.
+People who ask their device for less motion get a still picture at every stop. Without WebGL there is a photo, and
+without JavaScript all the text is still there.
+
+A phone held upright shows the scene above the text. Held sideways, and on anything bigger, the scene is next to it. In
+both cases the camera first measures the space the text leaves free, then widens its view until the scene fits.
 
 ## Font
 

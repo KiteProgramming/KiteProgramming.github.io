@@ -5,7 +5,8 @@
 const beside = { arrive: 0.66, leave: 0.34 }
 const above = { arrive: 0.96, leave: 0.42 }
 
-export const narrowScreen = '(max-width: 899px)'
+/** Phones and small tablets held upright, as in styles.css. Held sideways, the scene fits next to the text. */
+export const narrowScreen = '(max-width: 559px), (max-width: 899px) and (max-aspect-ratio: 5/4)'
 
 export function readTour(panels: readonly Element[], narrow = false): number {
   const h = window.innerHeight
