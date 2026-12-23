@@ -1,49 +1,43 @@
-# Tasos Panayi — Portfolio
+# Tasos Panayi's portfolio
 
-Personal portfolio of **Tasos Panayi**, Senior Full-Stack & Platform Engineer (Nicosia, Cyprus), and co-founder of
-[Novelty Business Solutions](https://noveltysolutions.eu).
+A small Cyprus made of blocks. It builds itself when the page opens, and a blocky Tasos shows you round: a football
+pitch for NoveltySports, a padel court, a high street, a payments bridge you can try to break, balloons at sunset and a
+pier at night.
 
-**Live:** https://kiteprogramming.github.io
+Live at https://kiteprogramming.github.io
 
-## Stack
-
-- **Vite + React 18 + TypeScript**
-- **Tailwind CSS** with brand tokens (navy `#0F172A`, blue→cyan gradient)
-- **Space Grotesk** (display) · **Inter** (body) · **JetBrains Mono** (labels/data), self-hosted via `@fontsource`
-- Single-page, dark theme, responsive, reduced-motion aware, keyboard-navigable
-- Deployed to **GitHub Pages** via GitHub Actions
-
-## Develop
+## Run it
 
 ```bash
-npm install      # install dependencies
-npm run dev       # start the dev server (http://localhost:5173)
-npm run build     # typecheck + production build to dist/
-npm run preview   # preview the production build locally
+npm install
+npm run dev       # http://localhost:5173
+npm test          # the payments model
+npm run build     # type check, build, and write the text into dist/index.html
+npm run preview
 ```
 
-## Editing content
+Pushing to `main` publishes the site with [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
-All copy and data live in one place: [`src/content.ts`](src/content.ts) — identity, experience,
-projects, and skills. Edit there and the components re-render from it.
+## Where things are
 
-## Deployment
+- `src/content.ts` has every word and link on the page. Start here to change what it says.
+- `src/ui` is the page: React components and one stylesheet, `src/styles.css`.
+- `src/world` is the island, drawn with three.js. `stops.ts` says where the camera stands at every stop, what time of day
+  it is and what Tasos is doing there. Every other file builds one thing: `island.ts`, `figure.ts`, `pitch.ts`,
+  `bridge.ts` and so on.
+- `src/lib/coast.ts` is the outline of Cyprus as longitude and latitude. The island and the little map both come from it.
+- `src/lib/payments.ts` is the working model behind the bridge: signed messages, no double entries, and a check for
+  anything that got lost. `test/payments.test.ts` tries to break it.
 
-Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds
-the site and publishes `dist/` to GitHub Pages. In the repo, set **Settings → Pages → Build and
-deployment → Source = GitHub Actions** once.
+## How it draws
 
-## Structure
+Everything is a box with its edges cut off. The ground is one instanced mesh and every place on the tour is one merged
+mesh, so the island takes about 70 draw calls. The boxes drop into place in the vertex shader.
 
-```
-src/
-  content.ts          # single source of truth for all data/copy
-  index.css           # design tokens, components, utilities, motion
-  App.tsx             # layout + reveal-on-scroll observer
-  components/
-    Monogram.tsx      # "TP" gradient mark (nav, footer, favicon seed)
-    Nav.tsx  Hero.tsx  About.tsx  Experience.tsx
-    Work.tsx  Skills.tsx  Contact.tsx  Footer.tsx
-public/
-  favicon.svg  404.html
-```
+The page lowers its resolution, then drops the shadows, when a device can't keep up. People who ask their device for
+less motion get a still picture at every stop. Without WebGL there is a photo, and without JavaScript all the text is
+still there.
+
+## Font
+
+[Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, under the SIL Open Font License.

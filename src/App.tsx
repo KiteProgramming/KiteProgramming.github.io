@@ -1,51 +1,37 @@
-import { useEffect } from 'react'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import About from './components/About'
-import Experience from './components/Experience'
-import Work from './components/Work'
-import Skills from './components/Skills'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { me } from './content'
+import { Career, Tools } from './ui/About'
+import Contact from './ui/Contact'
+import Hero from './ui/Hero'
+import Map from './ui/Map'
+import Nav from './ui/Nav'
+import Payments from './ui/Payments'
+import Stage from './ui/Stage'
+import { Padel, Sports, Street } from './ui/Work'
 
 export default function App() {
-  // Reveal-on-scroll: one observer for every `.reveal` element.
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      els.forEach((el) => el.classList.add('is-visible'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            io.unobserve(e.target)
-          }
-        }),
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
   return (
     <>
-      <div className="ambient" aria-hidden />
-      <div className="relative z-10">
-        <Nav />
-        <main>
-          <Hero />
-          <About />
-          <Experience />
-          <Work />
-          <Skills />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <a className="skip" href="#noveltysports">
+        Skip to the work
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <Sports />
+        <Padel />
+        <Street />
+        <Payments />
+        <Career />
+        <Tools />
+        <Contact />
+      </main>
+      <footer>
+        <p>
+          {me.name}, Nicosia, Cyprus. The island is drawn in your browser, block by block.
+        </p>
+      </footer>
+      <Map />
+      <Stage />
     </>
   )
 }
